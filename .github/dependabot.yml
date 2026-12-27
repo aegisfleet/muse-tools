@@ -1,0 +1,14 @@
+# Dependabot バージョンアップデート。
+# 脆弱性アラートとセキュリティアップデートPRはリポジトリ設定側で有効化済み。
+# 道具が依存パッケージ（pip / npm 等）を持ち込んだら、その生態系をここに追加する。
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:37"
+      timezone: "Asia/Tokyo"
+    commit-message:
+      prefix: "ci"
