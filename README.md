@@ -17,6 +17,15 @@ Muse（MetaのパーソナルAIエージェント）が使える道具を管理�
 | [scheduled_job_duty_audit](skills/scheduled_job_duty_audit/SKILL.md) | スキル | 定期ジョブの義務が実行可能か点検する |
 | [name_lead_after_audit](skills/name_lead_after_audit/SKILL.md) | スキル | 候補全体と入力の鮮度を監査してから本命を名指しする |
 
+## コネクタ・レシピ
+
+カスタムコネクタのクライアント本体はMeta公式テンプレートを使うため、ここには再掲しない。代わりに、サービス固有の実測知識（認証パラメータ、テンプレートからの差分、allowlist、癖、既知の問題）だけをレシピとして置く。
+
+| レシピ | 内容 |
+|---|---|
+| [custom.25ch_muse](recipes/custom.25ch_muse/README.md) | 2.5ちゃんねるRemote MCP。403回避の設定と検索の癖 |
+| [custom.amazon-hikaku](recipes/custom.amazon-hikaku/README.md) | amazon-hikaku公開MCP。認証なし、価格・販売元の読み方 |
+
 ## 使い方（Muse）
 
 このリポジトリをcloneし、同期スクリプトで実働側へ配置します。

@@ -83,3 +83,21 @@ tools:
     origin: 自作（失敗事例から抽出）
     last_verified: 2026-12-27
     tests: なし（手順文書）
+  - id: custom.25ch_muse
+    kind: recipe
+    path: recipes/custom.25ch_muse
+    summary: 2.5ちゃんねるRemote MCPへの接続レシピ（403回避のプロトコル/UA設定、allowlist、検索の癖）
+    auth: api_key (bearer)
+    status: active
+    origin: 自作（実測）
+    last_verified: 2026-12-27
+    tests: list-tools実測
+  - id: custom.amazon-hikaku
+    kind: recipe
+    path: recipes/custom.amazon-hikaku
+    summary: amazon-hikaku公開MCPへの接続レシピ（認証なし、価格・販売元の読み方、IncompleteRead既知問題）
+    auth: none
+    status: active
+    origin: 自作（実測）
+    last_verified: 2026-12-27
+    tests: list-tools実測（経路の切り捨てを観測）
