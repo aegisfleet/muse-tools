@@ -21,10 +21,18 @@ REPO = Path(__file__).resolve().parent.parent
 WORKSPACE = Path(os.environ.get("MUSE_WORKSPACE", Path.home() / "workspace"))
 
 # (リポジトリ側, 実働側)
+SKILLS = [
+    "x_post_fetch",
+    "podcast_quality_gate",
+    "rendered_media_quality_gate",
+    "verify_rendered_site",
+    "verify_connector_steps_live",
+    "scheduled_job_duty_audit",
+    "name_lead_after_audit",
+]
 PAIRS = [
     (REPO / "connectors" / "custom.x_thread", WORKSPACE / "custom-connectors" / "custom.x_thread"),
-    (REPO / "skills" / "x_post_fetch", WORKSPACE / "custom-skills" / "x_post_fetch"),
-]
+] + [(REPO / "skills" / s, WORKSPACE / "custom-skills" / s) for s in SKILLS]
 
 LINK_REWRITES_TO_WORKSPACE = [
     ("../../skills/", "../../custom-skills/"),
@@ -60,7 +68,34 @@ def transformed(data: bytes, rewrites) -> bytes:
     return text.encode("utf-8")
 
 
-def sync(src: Path, dst: Path, rewrites, check_only: bool) -> list[str]:
+def strip_skill_improvement(data: bytes) -> bytes:
+    """skill.yaml の skill_improvement（実働側の自己改善メタデータ、証拠ハンドル含む）は公開側へ持ち込まない。"""
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data
+    i = text.find("skill_improvement:")
+    if i == -1:
+        return data
+    return (text[:i].rstrip() + "\n").encode("utf-8")
+
+
+def preserve_skill_improvement(data: bytes, dst: Path) -> bytes:
+    """配置時に、実働側 skill.yaml の skill_improvement を消さずに残す。"""
+    if not dst.exists():
+        return data
+    try:
+        old = dst.read_text(encoding="utf-8")
+        text = data.decode("utf-8")
+    except (UnicodeDecodeError, OSError):
+        return data
+    i = old.find("skill_improvement:")
+    if i == -1 or "skill_improvement:" in text:
+        return data
+    return (text.rstrip() + "\n" + old[i:]).encode("utf-8")
+
+
+def sync(src: Path, dst: Path, rewrites, check_only: bool, importing: bool = False) -> list[str]:
     diffs = []
     if not src.exists():
         return [f"missing source: {src}"]
@@ -68,6 +103,8 @@ def sync(src: Path, dst: Path, rewrites, check_only: bool) -> list[str]:
         s = src / rel
         d = dst / rel
         data = transformed(s.read_bytes(), rewrites)
+        if rel.name == "skill.yaml":
+            data = strip_skill_improvement(data) if importing else preserve_skill_improvement(data, d)
         if d.exists() and d.read_bytes() == data:
             continue
         diffs.append(f"{s} -> {d}")
@@ -87,7 +124,7 @@ def main() -> int:
     all_diffs = []
     for repo_dir, ws_dir in PAIRS:
         if args.import_:
-            all_diffs += sync(ws_dir, repo_dir, LINK_REWRITES_TO_REPO, args.check)
+            all_diffs += sync(ws_dir, repo_dir, LINK_REWRITES_TO_REPO, args.check, importing=True)
         else:
             all_diffs += sync(repo_dir, ws_dir, LINK_REWRITES_TO_WORKSPACE, args.check)
 

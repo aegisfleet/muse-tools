@@ -1,0 +1,8 @@
+name: rendered_media_quality_gate
+title: Rendered Media Quality Gate
+description: Adds source clip stillness, final-render frame, motion, text overlap, cover and grid thumbnail identifiability, generated visual accuracy, spoken claim accuracy and narration reading checks to social publishing when rendered video or images go out without the user seeing the finished media first.
+category: Media
+include_in_prompt: false
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7

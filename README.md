@@ -10,6 +10,12 @@ Muse（MetaのパーソナルAIエージェント）が使える道具を管理�
 |---|---|---|
 | [custom.x_thread](connectors/custom.x_thread/README.md) | コネクタ | Xの投稿・スレッド・返信・引用・長文・記事を、ブラウザもログインもAPIキーもなしに読む |
 | [x_post_fetch](skills/x_post_fetch/SKILL.md) | スキル | Xリンクを渡されたときに、ブラウザより先にx_threadを使うための手順 |
+| [podcast_quality_gate](skills/podcast_quality_gate/SKILL.md) | スキル | ポッドキャスト納品前の生音声・文字起こし・ミックス仕様チェック |
+| [rendered_media_quality_gate](skills/rendered_media_quality_gate/SKILL.md) | スキル | レンダリング済み動画・画像を公開前に実物で検査する |
+| [verify_rendered_site](skills/verify_rendered_site/SKILL.md) | スキル | 変更を読者が見る全ての面で実地確認してから完了と言う |
+| [verify_connector_steps_live](skills/verify_connector_steps_live/SKILL.md) | スキル | 接続手順を実画面で確認してから公開する |
+| [scheduled_job_duty_audit](skills/scheduled_job_duty_audit/SKILL.md) | スキル | 定期ジョブの義務が実行可能か点検する |
+| [name_lead_after_audit](skills/name_lead_after_audit/SKILL.md) | スキル | 候補全体と入力の鮮度を監査してから本命を名指しする |
 
 ## 使い方（Muse）
 

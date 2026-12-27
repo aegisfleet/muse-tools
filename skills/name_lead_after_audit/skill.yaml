@@ -1,0 +1,5 @@
+name: name_lead_after_audit
+title: Name a lead only after auditing the set
+description: Audit the full candidate set and input freshness before naming a lead recommendation when ranking stocks, products, content topics, or other options for the user to choose.
+category: Work and knowledge
+include_in_prompt: false

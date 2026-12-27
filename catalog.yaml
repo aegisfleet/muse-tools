@@ -23,3 +23,63 @@ tools:
     origin: nyanshiba/muse-tan から選択的に取り込み
     last_verified: 2026-12-27
     tests: なし（手順文書。相方コネクタのテストで担保）
+  - id: podcast_quality_gate
+    kind: skill
+    path: skills/podcast_quality_gate
+    install_to: ~/workspace/custom-skills/podcast_quality_gate
+    summary: ポッドキャスト納品前の生音声無音・繰り返し・文字起こし・最終ミックス仕様チェック
+    auth: none
+    status: active
+    origin: 自作（失敗事例から抽出）
+    last_verified: 2026-12-27
+    tests: なし（手順文書）
+  - id: rendered_media_quality_gate
+    kind: skill
+    path: skills/rendered_media_quality_gate
+    install_to: ~/workspace/custom-skills/rendered_media_quality_gate
+    summary: レンダリング済み動画・画像を公開前に実物で検査する（静止フレーム・文字重なり・カバー識別性・ナレーション読みと主張）
+    auth: none
+    status: active
+    origin: 自作（失敗事例から抽出）
+    last_verified: 2026-12-27
+    tests: なし（手順文書）
+  - id: verify_rendered_site
+    kind: skill
+    path: skills/verify_rendered_site
+    install_to: ~/workspace/custom-skills/verify_rendered_site
+    summary: サイト・スライド・API/MCPの変更を、読者が見る全ての面で実地確認してから完了と言う
+    auth: none
+    status: active
+    origin: 自作（失敗事例から抽出）
+    last_verified: 2026-12-27
+    tests: なし（手順文書）
+  - id: verify_connector_steps_live
+    kind: skill
+    path: skills/verify_connector_steps_live
+    install_to: ~/workspace/custom-skills/verify_connector_steps_live
+    summary: 第三者クライアントの接続手順を文書から書かず、実画面で確認してから公開する
+    auth: none
+    status: active
+    origin: 自作（失敗事例から抽出）
+    last_verified: 2026-12-27
+    tests: なし（手順文書）
+  - id: scheduled_job_duty_audit
+    kind: skill
+    path: skills/scheduled_job_duty_audit
+    install_to: ~/workspace/custom-skills/scheduled_job_duty_audit
+    summary: 定期ジョブの義務が実行権限の範囲で実行可能か点検し、同じ未完了を繰り返すジョブを直す
+    auth: none
+    status: active
+    origin: 自作（失敗事例から抽出）
+    last_verified: 2026-12-27
+    tests: なし（手順文書）
+  - id: name_lead_after_audit
+    kind: skill
+    path: skills/name_lead_after_audit
+    install_to: ~/workspace/custom-skills/name_lead_after_audit
+    summary: 候補全体と入力の鮮度を監査してから本命を名指しする
+    auth: none
+    status: active
+    origin: 自作（失敗事例から抽出）
+    last_verified: 2026-12-27
+    tests: なし（手順文書）

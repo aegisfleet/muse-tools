@@ -1,0 +1,5 @@
+name: verify_connector_steps_live
+title: Verify connector steps against the live UI
+description: Verify third-party client connection steps against the live interface or the user's screenshot before publishing them, instead of writing them from documentation.
+category: Work and knowledge
+include_in_prompt: false

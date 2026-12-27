@@ -1,0 +1,5 @@
+name: verify_rendered_site
+title: Verify a deployed change on every surface
+description: Verify a built site, slide deck or Space in a fresh live render, the visual order of page sections including repeated hero and summary blocks, a new or changed field across every page, API and MCP tool surface that returns the same entity, and every slide for overlap or clipping before telling the user the change is done.
+category: Creation
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: scheduled_job_duty_audit
+title: Audit a scheduled job for duties it cannot carry out
+description: Cross-check a cron or scheduled task body for conditional or threshold duties its run is fenced out of performing, and repair a job that reports the same unfinished step on repeated runs.
+category: Work and knowledge
+include_in_prompt: false

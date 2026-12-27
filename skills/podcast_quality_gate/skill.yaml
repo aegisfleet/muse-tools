@@ -1,0 +1,8 @@
+name: podcast_quality_gate
+title: Podcast Quality Gate
+description: Adds raw audio silence, repeat, transcript and final mix spec checks to podcast production when a duration check alone could pass a broken episode.
+category: Media
+include_in_prompt: false
+amends:
+  skill: generate_podcast
+  reviewed_revision: be907071a634137ea1f945209d8c1b7c0965c1eab9d53c198232008b0066b8bd
