@@ -37,4 +37,4 @@ ALLOWED_TOOLS = {
 ## 既知の問題
 
 - コールドスタート（scale-to-zero）では初回呼び出しに数秒かかる。遅い初回応答は失敗ではないので、ループで再試行しない。`https://mcp.amazon-hikaku.com/health` で稼働状態を確認できる
-- 2026-12-27実測: Muse VMからPython urllibで呼ぶと、initialize応答（約13KB）が途中で切れて `http.client.IncompleteRead` になることが頻発した（6回中5回）。curlでは毎回完全に応答が返り、サーバー側の `/health` も正常だったため、経路側の切り捨てと見られる。クライアント側では `IncompleteRead` を捕捉して、読み取り専用の初期化・一覧取得に限り再試行するのが実用的
+- 2026-12-27実測: Muse VMからPython urllibで呼ぶと、initialize応答（約13KB）が途中で切れて `http.client.IncompleteRead` になることが頻発した（6回中5回）。curlとrequests（urllib3）では毎回完全に応答が返り、サーバー側の `/health` も正常だったため、経路側の切り捨てと見られる。対策は、クライアントの転送にrequestsを優先し、urllibへ落ちた場合だけ `IncompleteRead` を捕捉して再試行すること（読み取り専用サーバーなので再送は安全）。再試行だけでは成功率が低く不十分だった
