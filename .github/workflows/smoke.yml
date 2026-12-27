@@ -1,0 +1,46 @@
+name: smoke
+
+# 外部仕様（syndicationエンドポイント）が変わって道具が壊れたら気づくための日次確認。
+# 失敗したらIssueを立てる（既に開いている同名Issueがあれば作らない）。
+
+on:
+  schedule:
+    - cron: "37 0 * * *" # 09:37 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  x-thread:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: read a known post via x_thread
+        id: smoke
+        run: |
+          set +e
+          out=$(python3 connectors/custom.x_thread/bin/x_thread.py "https://x.com/jack/status/20" --mode post 2>&1)
+          code=$?
+          echo "$out"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ $code -ne 0 ] || ! echo "$out" | grep -q "just setting up my twttr"; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: open issue on failure
+        if: steps.smoke.outputs.ok != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="smoke: x_thread が既知の投稿を読めなかった"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq 'length')
+          if [ "$existing" = "0" ]; then
+            gh issue create --title "$title" --body "日次スモークテストで x_thread が既知の投稿（jack/status/20）を読めませんでした。syndicationエンドポイントの仕様変更の可能性があります。403は投稿が消えた証拠ではなく取得経路の失敗として切り分けてください。実行ログ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          exit 1

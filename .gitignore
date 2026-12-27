@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.write-lock
+args-*.json
+*-result.json
+.env
+*.env

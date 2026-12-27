@@ -1,0 +1,25 @@
+# 道具の一覧。新しい道具を追加したらここに1件足す。
+# status: active / broken / retired
+# auth: none / secure-vault / oauth など。認証情報そのものはここにも書かない。
+tools:
+  - id: custom.x_thread
+    kind: connector
+    path: connectors/custom.x_thread
+    install_to: ~/workspace/custom-connectors/custom.x_thread
+    summary: Xの投稿・スレッド・返信・引用・長文・記事をブラウザなしで読む
+    auth: none
+    status: active
+    origin: nyanshiba/harness-bonsai の OpenCode プラグイン x-thread（MIT）のPython移植
+    upstream_notes: syndicationエンドポイントは非公式。2026-12-18ごろから署名パラメータ＋Originヘッダーが必須（vercel/react-tweet PR #229方式で2026-12-27修正）
+    last_verified: 2026-12-27
+    tests: tests/test_x_thread_signature.py（オフライン）＋ .github/workflows/smoke.yml（日次実地）
+  - id: x_post_fetch
+    kind: skill
+    path: skills/x_post_fetch
+    install_to: ~/workspace/custom-skills/x_post_fetch
+    summary: Xリンクはブラウザより先にx_threadで読む、という手順
+    auth: none
+    status: active
+    origin: nyanshiba/muse-tan から選択的に取り込み
+    last_verified: 2026-12-27
+    tests: なし（手順文書。相方コネクタのテストで担保）
