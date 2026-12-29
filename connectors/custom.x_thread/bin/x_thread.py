@@ -104,7 +104,7 @@ def status_target(url: str):
             m = STATUS_URL.search(inner)
             if m:
                 return m.group(1), m.group(2)
-    if re.fullmatch(r"\d{5,25}", url.strip()):
+    if re.fullmatch(r"\d{1,25}", url.strip()):
         return None, url.strip()
     return None
 
@@ -244,7 +244,7 @@ PAGE_CLIENT = KeepAliveHTTPS("x.com", PAGE_TIMEOUT)
 MEDIA_CLIENT = KeepAliveHTTPS("pbs.twimg.com", 60)
 
 MEDIA_ENABLED = False
-MEDIA_DIR = os.path.expanduser("~/workspace/x-thread-media")
+MEDIA_DIR = os.path.expanduser(os.environ.get("X_THREAD_MEDIA_DIR") or "~/workspace/x-thread-media")
 MEDIA_VARIANT = "small"
 MEDIA_MAX_FILES = 20
 MEDIA_MAX_BYTES = 20 * 1024 * 1024
@@ -1139,15 +1139,22 @@ def main(argv=None) -> int:
     ap.add_argument(
         "--media",
         action="store_true",
-        help="also download photo attachments (small variant) to ~/workspace/x-thread-media/<post id>/ and list the saved paths in the output. Videos and GIFs are not supported.",
+        help="also download photo attachments (small variant) to ~/workspace/x-thread-media/<post id>/ (or --media-dir / $X_THREAD_MEDIA_DIR) and list the saved paths in the output. Videos and GIFs are not supported.",
+    )
+    ap.add_argument(
+        "--media-dir",
+        default=None,
+        help="override the directory where --media saves photo attachments (overrides $X_THREAD_MEDIA_DIR and the default ~/workspace/x-thread-media).",
     )
     args = ap.parse_args(argv)
 
-    global DIRECT_NETWORK, MEDIA_ENABLED
+    global DIRECT_NETWORK, MEDIA_ENABLED, MEDIA_DIR
     if args.direct_network:
         DIRECT_NETWORK = True
     if args.media:
         MEDIA_ENABLED = True
+    if args.media_dir:
+        MEDIA_DIR = os.path.expanduser(args.media_dir)
 
     target = status_target(args.target)
     if target is None:

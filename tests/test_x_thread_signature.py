@@ -82,6 +82,8 @@ class SignatureTest(unittest.TestCase):
             x_thread.status_target("https://x.com/someone/status/2135985035035771005?s=20"),
             ("someone", "2135985035035771005"),
         )
+        self.assertEqual(x_thread.status_target("20"), (None, "20"))
+        self.assertEqual(x_thread.status_target("12345678901234567890123456"), None)
         self.assertEqual(x_thread.status_target("not a url"), None)
 
 
